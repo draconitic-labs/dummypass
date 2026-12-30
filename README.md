@@ -3,7 +3,7 @@
 Your AI agent signs in to websites with your logins and never sees the passwords.
 
 ```
-npm install -g --allow-git=all github:draconitic-labs/dummypass#v0.1.0
+npm install -g --allow-git=all github:draconitic-labs/dummypass#v0.1.1
 claude mcp add browser -- dummypass npx -y @playwright/mcp@latest
 ```
 
@@ -11,7 +11,7 @@ The second line puts it in front of the browser tool your agent uses. For Chrome
 
 It needs Node 22 or newer, git, and Chrome, Chromium, Edge or Brave. It isn't on npm yet, so install it only from this repository.
 
-The tests pass on Linux, Mac and Windows. The passphrase window has only been tried on Linux so far.
+The tests pass on Linux, Mac and Windows.
 
 Save a login:
 

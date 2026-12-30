@@ -13,7 +13,7 @@ export class NoWindow extends Error {}
 /** Ask for the passphrase. Returns the text, or null when the person closed the window. */
 export async function askPassphrase(message) {
   if (process.platform === 'darwin') {
-    const script = 'on run argv\ntell application "System Events" to activate\nset r to display dialog (item 1 of argv) with title "Dummypass" default answer "" with hidden answer buttons {"Don\'t allow", "Allow"} default button "Allow" cancel button "Don\'t allow"\nreturn text returned of r\nend run';
+    const script = 'on run argv\ntell current application to activate\nset r to display dialog (item 1 of argv) with title "Dummypass" default answer "" with hidden answer buttons {"Don\'t allow", "Allow"} default button "Allow" cancel button "Don\'t allow"\nreturn text returned of r\nend run';
     const r = await run('osascript', ['-e', script, message]);
     return r.code ? null : r.out;
   }
@@ -36,7 +36,7 @@ $f.Controls.AddRange(@($l,$t,$o,$c));$f.AcceptButton=$o;$f.CancelButton=$c;[Cons
 /** Ask for a yes. */
 export async function askYes(message) {
   if (process.platform === 'darwin') {
-    const script = 'on run argv\ntell application "System Events" to activate\ndisplay dialog (item 1 of argv) with title "Dummypass" buttons {"Don\'t allow", "Allow"} default button "Don\'t allow" cancel button "Don\'t allow"\nend run';
+    const script = 'on run argv\ntell current application to activate\ndisplay dialog (item 1 of argv) with title "Dummypass" buttons {"Don\'t allow", "Allow"} default button "Don\'t allow" cancel button "Don\'t allow"\nend run';
     return (await run('osascript', ['-e', script, message])).code === 0;
   }
   if (process.platform === 'win32') {

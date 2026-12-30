@@ -1,6 +1,6 @@
 {
   "name": "dummypass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets an AI agent sign in to websites with your logins. The web page and the agent only ever get a dummy password; the real one is put into the request as it leaves the browser.",
   "type": "module",
   "bin": {
