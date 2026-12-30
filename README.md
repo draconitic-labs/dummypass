@@ -3,7 +3,7 @@
 Your AI agent signs in to websites with your logins and never sees the passwords.
 
 ```
-npm install -g --allow-git=all github:draconitic-labs/dummypass#v0.1.1
+npm install -g --allow-git=all github:draconitic-labs/dummypass#v0.1.0
 claude mcp add browser -- dummypass npx -y @playwright/mcp@latest
 ```
 
