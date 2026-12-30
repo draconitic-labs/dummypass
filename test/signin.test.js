@@ -172,10 +172,15 @@ test('what the line refuses', async () => {
   }
   await assert.rejects(new Agent(gate.url.slice(0, -4) + '0000').open(), /refused/);
   const { targetInfos } = await agent.send('Target.getTargets', { filter: [{}] });
+  let checked = 0;
   for (const t of targetInfos.filter((x) => x.type === 'browser' || x.type === 'tab')) {
-    const { sessionId } = await agent.send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
-    await assert.rejects(agent.send('Fetch.enable', { patterns: [{ urlPattern: '*' }] }, sessionId), /Dummypass does not allow/, t.type);
+    // A tab closed a moment ago can still be on the list.
+    const at = await agent.send('Target.attachToTarget', { targetId: t.targetId, flatten: true }).catch((e) => { if (!/No target with given id/.test(e.message)) throw e; });
+    if (!at) continue;
+    await assert.rejects(agent.send('Fetch.enable', { patterns: [{ urlPattern: '*' }] }, at.sessionId), /Dummypass does not allow/, t.type);
+    checked++;
   }
+  assert.ok(checked > 0);
 });
 
 test('a page on another site gets nothing, even if it looks the same', async () => {
