@@ -1,0 +1,38 @@
+{
+  "name": "dummypass",
+  "version": "0.1.0",
+  "description": "Lets an AI agent sign in to websites with your logins. The web page and the agent only ever get a dummy password; the real one is put into the request as it leaves the browser.",
+  "type": "module",
+  "bin": {
+    "dummypass": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/draconitic-labs/dummypass.git"
+  },
+  "homepage": "https://draconitic.com/dummypass/",
+  "bugs": "https://github.com/draconitic-labs/dummypass/issues",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "password",
+    "login",
+    "sign-in",
+    "browser",
+    "agent",
+    "playwright",
+    "chrome-devtools",
+    "totp"
+  ],
+  "license": "Apache-2.0",
+  "mcpName": "io.github.draconitic-labs/dummypass"
+}
