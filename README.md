@@ -11,7 +11,7 @@ The second line puts it in front of the browser tool your agent uses. For Chrome
 
 It needs Node 22 or newer, git, and Chrome, Chromium, Edge or Brave. It isn't on npm yet, so install it only from this repository.
 
-The tests pass on Linux and Windows. They haven't run on a Mac yet, and the passphrase window has only been tried on Linux.
+The tests pass on Linux, Mac and Windows. The passphrase window has only been tried on Linux so far.
 
 Save a login:
 
